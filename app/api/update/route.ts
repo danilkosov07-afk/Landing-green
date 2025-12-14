@@ -5,13 +5,16 @@ import path from "path";
 const dataDir = path.join(process.cwd(), "data");
 const filePath = path.join(dataDir, "site.json");
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   try {
     const file = await fs.readFile(filePath, "utf-8");
     return new NextResponse(file, {
       headers: { "content-type": "application/json" },
     });
-  } catch {
+  } catch (error) {
+    console.error("GET /api/update error:", error);
     return NextResponse.json({ error: "Data not found" }, { status: 404 });
   }
 }
@@ -25,7 +28,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true });
   } catch (error) {
-    console.error(error);
+    console.error("POST /api/update error:", error);
     return NextResponse.json({ error: "Failed to save data" }, { status: 500 });
   }
 }
