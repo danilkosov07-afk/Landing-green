@@ -1,65 +1,113 @@
-import Image from "next/image";
+import fs from "fs/promises";
+import path from "path";
+import { Card } from "@/components/Card";
+import { ContactForm } from "@/components/ContactForm";
+import { Gallery } from "@/components/Gallery";
+import { Hero } from "@/components/Hero";
+import { Layout } from "@/components/Layout";
+import { AnimatedSection } from "@/components/AnimatedSection";
+import { Stats } from "@/components/Stats";
+import { OfferTimer } from "@/components/OfferTimer";
+import { TestimonialsSlider } from "@/components/TestimonialsSlider";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+type SiteData = {
+  hero: { title: string; subtitle: string; cta: string; image: string };
+  stats: { label: string; value: number; suffix?: string }[];
+  offer: { title: string; description: string; deadline: string };
+  testimonials: { name: string; role: string; quote: string; avatar: string }[];
+  benefits: { title: string; description: string; image: string }[];
+  features: { title: string; description: string }[];
+  gallery: { src: string; category?: string }[];
+  contact: { title: string; description: string; email: string };
+};
+
+async function getSiteData(): Promise<SiteData> {
+  const dataPath = path.join(process.cwd(), "data", "site.json");
+  const content = await fs.readFile(dataPath, "utf-8");
+  return JSON.parse(content) as SiteData;
+}
+
+export default async function Home() {
+  const data = await getSiteData();
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <Layout contactEmail={data.contact.email}>
+      <Hero
+        title={data.hero.title}
+        subtitle={data.hero.subtitle}
+        cta={data.hero.cta}
+        image={data.hero.image}
+      />
+
+      <AnimatedSection delay={0.05}>
+        <Stats stats={data.stats} />
+      </AnimatedSection>
+
+      <AnimatedSection delay={0.1}>
+        <div className="mb-6 flex items-end justify-between gap-6">
+          <div>
+            <p className="text-sm uppercase tracking-[0.2em] text-white/60">
+              Преимущества
+            </p>
+            <h2 className="h2 text-white">Понятная экономика и запуск без риска</h2>
+          </div>
+          <div className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.2em] text-white/60">
+            3–4 карточки
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+        <div className="grid gap-5 md:grid-cols-2">
+          {data.benefits.map((item) => (
+            <Card
+              key={item.title}
+              title={item.title}
+              description={item.description}
+              image={item.image}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          ))}
         </div>
-      </main>
+      </AnimatedSection>
+
+      <AnimatedSection delay={0.15}>
+        <div className="mb-6 flex items-center justify-between gap-4">
+          <div>
+            <p className="text-sm uppercase tracking-[0.2em] text-white/60">Функционал</p>
+            <h2 className="h2 text-white">Инструменты для роста</h2>
+          </div>
+          <span className="text-sm text-white/50">3 блока</span>
+        </div>
+        <div className="grid gap-5 md:grid-cols-3">
+          {data.features.map((feature) => (
+            <Card
+              key={feature.title}
+              title={feature.title}
+              description={feature.description}
+              compact
+            />
+          ))}
     </div>
+      </AnimatedSection>
+
+      <AnimatedSection delay={0.18}>
+        <OfferTimer offer={data.offer} />
+      </AnimatedSection>
+
+      <AnimatedSection delay={0.2}>
+        <Gallery images={data.gallery} />
+      </AnimatedSection>
+
+      <AnimatedSection delay={0.25}>
+        <ContactForm
+          targetEmail={data.contact.email}
+          title={data.contact.title}
+          description={data.contact.description}
+        />
+      </AnimatedSection>
+
+      <AnimatedSection delay={0.3}>
+        <TestimonialsSlider items={data.testimonials} />
+      </AnimatedSection>
+    </Layout>
   );
 }

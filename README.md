@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Landing One — премиальный лендинг с админкой
 
-## Getting Started
+Стек: Next.js (App Router), TypeScript, Tailwind v4, Framer Motion.
 
-First, run the development server:
-
+## Запуск
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# прод: npm run build && npm start
 ```
+Открыть http://localhost:3000
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Что есть на сайте
+- Hero с по-буквенной анимацией текста.
+- Блоки преимуществ, функционала, галерея с фильтрами по категориям.
+- Статистика (анимированные счётчики), спец‑оффер с таймером, отзывы (слайдер).
+- Кастомный курсор (отключён на мобилках), плавные появления секций на скролле.
+- Кнопки с лёгким hover/scale, стеклянные панели (glassmorphism), smooth-scroll и кнопка “Наверх”.
+- SEO: title/description/keywords, OG, schema.org Product + breadcrumbs.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Админ-панель
+- Адрес: `/admin`.
+- Можно править: Hero (заголовок/подзаголовок/CTA/картинка), stats (label/value/suffix), спец‑оффер (title/description/deadline), отзывы (имя/роль/текст/аватар), преимущества, функционал, галерею (путь + категория), контакты (заголовок/описание/email).
+- Сохранение: по кнопке “Сохранить” отправляется POST на `/api/update`, данные пишутся в `data/site.json`.
+- Загрузка текущих данных идёт GET `/api/update`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Кнопки и взаимодействия
+- CTA/кнопки: лёгкий scale и тень на hover/press, без «улетания».
+- Таймер: фиксированная ширина, моноширинные цифры, не дёргается при смене времени.
+- Фильтры галереи: категории из `data.site.json.gallery[*].category`.
 
-## Learn More
+## Темы
+- Работает только тёмная тема (светлая отключена).
 
-To learn more about Next.js, take a look at the following resources:
+## Оптимизации
+- Lazy-load изображений в галерее и в списках.
+- Анимации упрощаются на мобильных (отключён курсор, снижены blur-эффекты).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Структура данных (`data/site.json`)
+- `hero`, `stats[]`, `offer`, `testimonials[]`, `benefits[]`, `features[]`, `gallery[]` (src, category), `contact`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Сервисы / API
+- `/api/update` — GET/POST JSON в `data/site.json`.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Билд
+```bash
+npm run build
+npm start
+```

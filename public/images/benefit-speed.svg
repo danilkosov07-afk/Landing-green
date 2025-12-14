@@ -1,0 +1,8 @@
+<svg width="220" height="180" viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Speed icon">
+  <rect width="220" height="180" rx="18" fill="#0f0f0f"/>
+  <path d="M40 118c12-32 40-54 78-54 26 0 52 12 62 30" stroke="#7FFF00" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <circle cx="118" cy="110" r="20" fill="#7FFF00" opacity="0.25"/>
+  <circle cx="118" cy="110" r="8" fill="#7FFF00"/>
+  <path d="M64 126h40" stroke="#7FFF00" stroke-width="8" stroke-linecap="round"/>
+  <path d="M40 90h28" stroke="#7FFF00" stroke-width="8" stroke-linecap="round" opacity="0.55"/>
+</svg>

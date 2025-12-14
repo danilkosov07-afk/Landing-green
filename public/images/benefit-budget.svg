@@ -1,0 +1,10 @@
+<svg width="220" height="180" viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Budget icon">
+  <rect width="220" height="180" rx="18" fill="#0f0f0f"/>
+  <rect x="18" y="26" width="184" height="44" rx="12" fill="#111"/>
+  <rect x="32" y="38" width="80" height="20" rx="10" fill="#7FFF00" opacity="0.9"/>
+  <rect x="32" y="90" width="156" height="16" rx="8" fill="#7FFF00" opacity="0.35"/>
+  <rect x="32" y="114" width="120" height="16" rx="8" fill="#7FFF00" opacity="0.5"/>
+  <circle cx="166" cy="52" r="16" fill="#7FFF00"/>
+  <path d="M160 52h12" stroke="#0f0f0f" stroke-width="4" stroke-linecap="round"/>
+  <path d="M166 46v12" stroke="#0f0f0f" stroke-width="4" stroke-linecap="round"/>
+</svg>

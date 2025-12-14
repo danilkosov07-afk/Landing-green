@@ -1,0 +1,11 @@
+<svg width="220" height="180" viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Support icon">
+  <rect width="220" height="180" rx="18" fill="#0f0f0f"/>
+  <rect x="42" y="40" width="136" height="56" rx="16" fill="#111"/>
+  <path d="M62 68h72" stroke="#7FFF00" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+  <path d="M62 90h52" stroke="#7FFF00" stroke-width="8" stroke-linecap="round" opacity="0.5"/>
+  <rect x="74" y="106" width="72" height="32" rx="10" fill="#7FFF00" opacity="0.85"/>
+  <path d="M90 122h40" stroke="#0f0f0f" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="164" cy="124" r="14" fill="#7FFF00"/>
+  <path d="M164 116v16" stroke="#0f0f0f" stroke-width="4" stroke-linecap="round"/>
+  <path d="M156 124h16" stroke="#0f0f0f" stroke-width="4" stroke-linecap="round"/>
+</svg>

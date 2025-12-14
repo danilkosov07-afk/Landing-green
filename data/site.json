@@ -1,0 +1,116 @@
+{
+  "hero": {
+    "title": "ПРИВЕТ МЕНЯ ЗОВУТ ДАНЯЯ",
+    "subtitle": "Готовые лендинги и связки под трафик: тестируем гипотезы быстро, экономим бюджет и выводим продукт в рынок без лишних итераций.",
+    "cta": "Продолжить работу ",
+    "image": "/images/hero-illustration.svg"
+  },
+  "stats": [
+    {
+      "label": "Запусков в год",
+      "value": 140
+    },
+    {
+      "label": "Средний CR",
+      "value": 6.4,
+      "suffix": "%"
+    },
+    {
+      "label": "Время запуска",
+      "value": 3,
+      "suffix": "дня"
+    }
+  ],
+  "offer": {
+    "title": "Спецпредложение: старт за 72 часа",
+    "description": "Забронируйте слот — подготовим лендинг, подключим аналитику и базовые интеграции.",
+    "deadline": "2025-12-31T23:59:59.000Z"
+  },
+  "testimonials": [
+    {
+      "name": "Данил",
+      "role": "Алиса",
+      "quote": "Запустили связку за выходные, окупили трафик в первую неделю.",
+      "avatar": "/images/benefit-quality.svg"
+    },
+    {
+      "name": "Данил",
+      "role": "Алиса",
+      "quote": "Премиальный UX и прозрачные метрики. Команда быстро дорабатывает гипотезы.",
+      "avatar": "/images/benefit-speed.svg"
+    },
+    {
+      "name": "Данил",
+      "role": "Алиса",
+      "quote": "Хорошая поддержка и гибкая админка, правки вносим сами.",
+      "avatar": "/images/benefit-support.svg"
+    }
+  ],
+  "benefits": [
+    {
+      "title": "Прозрачная экономика",
+      "description": "Чёткие KPI, понятный медиаплан и прогноз по лидам. Видно, куда уходит каждая копейка.",
+      "image": "/images/benefit-budget.svg"
+    },
+    {
+      "title": "Скорость запуска",
+      "description": "Готовый дизайн-систем, настроенные шаблоны и сборка без ручной рутины.",
+      "image": "/images/benefit-speed.svg"
+    },
+    {
+      "title": "Контроль качества",
+      "description": "Юзабилити-чеклист, A/B гипотезы и постоянная оптимизация на основе реальных метрик.",
+      "image": "/images/benefit-quality.svg"
+    },
+    {
+      "title": "Техническая поддержка",
+      "description": "Мониторинг uptime, быстрая правка контента и консультации команды в один чат.",
+      "image": "/images/benefit-support.svg"
+    }
+  ],
+  "features": [
+    {
+      "title": "Конструктор блоков",
+      "description": "Собирайте страницы из проверенных шаблонов без компромиссов по дизайну."
+    },
+    {
+      "title": "Интеграции",
+      "description": "CRM, аналитика, пиксели и сквозная атрибуция на старте без доработок."
+    },
+    {
+      "title": "Тесты и оптимизация",
+      "description": "A/B сценарии, тепловые карты, корректировка копирайта и визуалов по данным."
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/images/gallery-1.svg",
+      "category": "ecom"
+    },
+    {
+      "src": "/images/gallery-2.svg",
+      "category": "saas"
+    },
+    {
+      "src": "/images/gallery-3.svg",
+      "category": "edtech"
+    },
+    {
+      "src": "/images/gallery-4.svg",
+      "category": "leadgen"
+    },
+    {
+      "src": "/images/gallery-5.svg",
+      "category": "landing"
+    },
+    {
+      "src": "/images/gallery-6.svg",
+      "category": "branding"
+    }
+  ],
+  "contact": {
+    "title": "Расскажите о задаче",
+    "description": "Заполните форму — ответим в течение рабочего дня и предложим план запуска.",
+    "email": "hello@landing.one"
+  }
+}
